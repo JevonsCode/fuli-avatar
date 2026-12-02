@@ -3,118 +3,302 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#F6F5EF">
-<meta name="description" content="给每一个 agent，一张有意思的脸和一个自己的名字。可复现、零依赖的 FULI 风格头像生成器，可导出 SVG、PNG 和 GIF。">
+<meta name="theme-color" content="#F7F6F2">
+<meta name="description" content="每个 Agent，都有自己的专属面孔。纯本地、零依赖的 FULI 无描边扁平 Q 版矢量头像生成器，支持赛博朋克模式、机器人形态、微动效开关、IP 地区人群分布与稀有彩蛋。">
 <title>fuli-avatar · 给灵感一张脸</title>
 <link rel="icon" id="favicon" type="image/svg+xml" href="logo.svg">
-<link rel="stylesheet" href="style.css">
-<script>
-// Before the first paint, so the hero ✳ starts at the angle it had before a reload (app.js saves it).
-try{const ms=Number(sessionStorage.getItem('fuli-avatar.spin'));if(ms>0)document.documentElement.style.setProperty('--spin-delay','-'+ms+'ms');}catch{}
-</script>
+<link rel="stylesheet" href="style.css?v=20261202-coffee">
 </head>
 <body>
 <a class="skip" href="#playground">跳到头像工坊</a>
-<header>
- <a class="wordmark" href="#" aria-label="fuli-avatar 首页"><img class="logo" id="logo" src="logo.svg" width="37" height="37" alt="" draggable="false"><svg class="brand-mark" viewBox="0 0 750 204" aria-hidden="true" focusable="false"><g fill="#18181B"><path d="M 5 0 L 193 0 A 5 5 0 0 1 198 5 L 198 37 A 5 5 0 0 1 193 42 L 51.5 42 A 3.5 3.5 0 0 0 48 45.5 L 48 79.5 A 3.5 3.5 0 0 0 51.5 83 L 165 83 A 5 5 0 0 1 170 88 L 170 118 A 5 5 0 0 1 165 123 L 51.5 123 A 3.5 3.5 0 0 0 48 126.5 L 48 195 A 5 5 0 0 1 43 200 L 5 200 A 5 5 0 0 1 0 195 L 0 5 A 5 5 0 0 1 5 0 Z"/><path d="M 231 0 L 269 0 A 5 5 0 0 1 274 5 L 274 110 C 274 145.5, 297 160.0, 338 160.0 C 379 160.0, 402 145.5, 402 110 L 402 5 A 5 5 0 0 1 407 0 L 445 0 A 5 5 0 0 1 450 5 L 450 113 C 450 173.5, 404 203.5, 338 203.5 C 272 203.5, 226 173.5, 226 113 L 226 5 A 5 5 0 0 1 231 0 Z"/><path d="M 493 0 L 531 0 A 5 5 0 0 1 536 5 L 536 153.5 A 3.5 3.5 0 0 0 539.5 157 L 669 157 A 5 5 0 0 1 674 162 L 674 195 A 5 5 0 0 1 669 200 L 493 200 A 5 5 0 0 1 488 195 L 488 5 A 5 5 0 0 1 493 0 Z"/><path d="M 707 0 L 745 0 A 5 5 0 0 1 750 5 L 750 195 A 5 5 0 0 1 745 200 L 707 200 A 5 5 0 0 1 702 195 L 702 5 A 5 5 0 0 1 707 0 Z"/></g></svg><span class="wordmark-light">/avatar</span></a>
- <nav aria-label="页面导航">
-  <a href="#playground">头像工坊</a>
-  <a href="#integration">接入你的项目 ↗</a>
-  <a class="github" href="https://github.com/JevonsCode/fuli-avatar" target="_blank" rel="noopener" aria-label="GitHub：fuli-avatar 项目主页"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
-  <span class="version">v0.5</span>
- </nav>
+
+<header class="topbar">
+ <div class="topbar-inner">
+  <a class="brand" href="#" aria-label="fuli-avatar 首页">
+   <img class="brand-avatar" id="logo" src="logo.svg" width="36" height="36" alt="" draggable="false">
+   <svg class="brand-mark" viewBox="0 0 750 204" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M 5 0 L 193 0 A 5 5 0 0 1 198 5 L 198 37 A 5 5 0 0 1 193 42 L 51.5 42 A 3.5 3.5 0 0 0 48 45.5 L 48 79.5 A 3.5 3.5 0 0 0 51.5 83 L 165 83 A 5 5 0 0 1 170 88 L 170 118 A 5 5 0 0 1 165 123 L 51.5 123 A 3.5 3.5 0 0 0 48 126.5 L 48 195 A 5 5 0 0 1 43 200 L 5 200 A 5 5 0 0 1 0 195 L 0 5 A 5 5 0 0 1 5 0 Z"/><path d="M 231 0 L 269 0 A 5 5 0 0 1 274 5 L 274 110 C 274 145.5, 297 160.0, 338 160.0 C 379 160.0, 402 145.5, 402 110 L 402 5 A 5 5 0 0 1 407 0 L 445 0 A 5 5 0 0 1 450 5 L 450 113 C 450 173.5, 404 203.5, 338 203.5 C 272 203.5, 226 173.5, 226 113 L 226 5 A 5 5 0 0 1 231 0 Z"/><path d="M 493 0 L 531 0 A 5 5 0 0 1 536 5 L 536 153.5 A 3.5 3.5 0 0 0 539.5 157 L 669 157 A 5 5 0 0 1 674 162 L 674 195 A 5 5 0 0 1 669 200 L 493 200 A 5 5 0 0 1 488 195 L 488 5 A 5 5 0 0 1 493 0 Z"/><path d="M 707 0 L 745 0 A 5 5 0 0 1 750 5 L 750 195 A 5 5 0 0 1 745 200 L 707 200 A 5 5 0 0 1 702 195 L 702 5 A 5 5 0 0 1 707 0 Z"/></g></svg>
+   <span class="brand-sub">/avatar</span>
+  </a>
+  <nav class="topnav" aria-label="页面导航">
+   <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">导航 <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+   <div id="nav-links" class="nav-links">
+    <a href="#playground">头像预览</a>
+    <a href="#appearance">外观微调</a>
+    <a href="#export">导出头像</a>
+    <a href="#gallery-section">伙伴墙</a>
+    <a href="#showcase-section">实装场景</a>
+    <a href="#integration">接入</a>
+   </div>
+   <a class="gh-btn" href="https://github.com/JevonsCode/fuli-avatar" target="_blank" rel="noopener" aria-label="GitHub 仓库">
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+    <span>GitHub</span>
+   </a>
+  </nav>
+ </div>
 </header>
-<main>
- <section class="intro">
-  <div class="eyebrow"><span></span> SMALL FACES. BIG PERSONALITIES.</div>
-  <h1>每个 agent，<br>都有自己的<span class="serif">小表情。</span><i aria-hidden="true"><svg viewBox="-50 -50 100 100" focusable="false"><g stroke-width="7" stroke-linecap="round"><line x1="-34" y1="0" x2="34" y2="0" stroke="#DCE2C9"/><line x1="-24" y1="-24" x2="24" y2="24" stroke="#EBD3C6"/><line x1="0" y1="-34" x2="0" y2="34" stroke="#F0E3BC"/><line x1="24" y1="-24" x2="-24" y2="24" stroke="#D2DEE6"/></g></svg></i></h1>
-  <p>一点颜色，一点个性，再加一个名字。<br><span id="sample-names" class="sample-names"></span><br>每一位都独一无二。</p>
-  <div class="intro-foot"><span class="pill">SVG · PNG · GIF</span><span class="pill">零依赖</span><span class="pill">相同 seed · 相同伙伴</span></div>
+
+<main class="container">
+ <section class="hero">
+  <h1>每个 Agent，<span class="hero-clause">都有自己的<span class="accent">专属面孔。</span></span></h1>
+  <p class="hero-desc">用名字或 ID 生成头像，可导出 SVG 和 PNG。</p>
+  <details class="hero-details">
+  <summary>生成规则与规格</summary>
+  <p>同一个 seed 与地区会生成同一位伙伴。地区影响外观与名字的抽样，例如<span id="sample-names" class="sample-names"></span></p>
+  <div class="hero-stats">
+   <div class="stat-pill"><strong>20</strong><span>分层发型</span></div>
+   <div class="stat-pill"><strong>8</strong><span>人类与机器人机体</span></div>
+   <div class="stat-pill"><strong>14</strong><span>穿搭与机能服</span></div>
+   <div class="stat-pill"><strong>5</strong><span>赛博义体模组</span></div>
+   <div class="stat-pill"><strong>6</strong><span>稀有彩蛋款</span></div>
+   <div class="stat-pill"><strong>0 KB</strong><span>外部运行时依赖</span></div>
+  </div>
+  </details>
  </section>
 
- <section id="playground" class="workshop" aria-label="头像工坊">
-  <div class="preview-side">
-   <div class="section-label"><span>01 / AVATAR STUDIO</span><span class="live">LIVE</span></div>
-   <div class="avatar-stage">
-    <div id="avatar" class="avatar" role="img" aria-label="头像加载中"></div>
-    <span class="spark s1" aria-hidden="true">✧</span><span id="egg-badge" class="egg-badge" aria-hidden="true" hidden></span><span class="spark s2" aria-hidden="true">✳</span>
+ <section id="playground" class="studio" aria-label="头像工坊">
+  <div class="stage-card" id="stage-card">
+   <div class="stage-preview-wrap" id="stage-preview-wrap">
+    <div class="stage-canvas">
+     <div id="avatar" class="avatar-frame" role="img" aria-label="头像加载中"></div>
+     <div class="stage-badges">
+      <span id="form-badge" class="stage-tag form-tag" hidden></span>
+      <span id="cyber-badge" class="stage-tag cyber-tag" hidden>赛博朋克</span>
+      <span id="egg-badge" class="stage-tag egg-tag" hidden></span>
+     </div>
+    </div>
+
+    <div class="identity-bar">
+     <div class="identity-main">
+      <strong id="avatar-name" class="identity-name">…</strong>
+      <span id="name-locale" class="locale-tag"></span>
+     </div>
+     <p id="trait-summary" class="identity-meta"></p>
+    </div>
+
+    <div class="status-dock" aria-label="Agent 实时状态预览">
+     <div class="status-dock-head">
+      <span class="status-dock-title">预览动作</span>
+      <button type="button" id="rest-switch" class="rest-switch" hidden></button>
+     </div>
+     <div id="activity-row" class="status-seg" role="group" aria-label="Agent 实时状态"></div>
+    </div>
    </div>
-   <div class="preview-caption">
-    <span class="hello">你好，我是</span>
-    <strong id="avatar-name" class="avatar-name">…</strong>
-    <span id="name-locale" class="chip"></span>
-    <span id="trait-summary" class="trait-summary"></span>
+
+   <div class="stage-block seed-tools">
+   <div class="seed-row">
+    <label class="sr-only" for="seed">Seed</label>
+    <div class="seed-box">
+     <span class="seed-prefix">SEED</span>
+     <input id="seed" maxlength="160" value="hello-fuli" autocomplete="off" spellcheck="false" placeholder="输入任意字符或 Agent ID…">
+     <button id="apply-seed" class="icon-btn" title="应用 seed" aria-label="应用 seed">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+     </button>
+    </div>
+    <div class="preset-seeds" aria-label="主题快捷试玩">
+     <button type="button" class="mini-seed" data-seed="fuli-bot">星航机</button>
+     <button type="button" class="mini-seed" data-seed="fuli-tv">街机宝</button>
+     <button type="button" class="mini-seed" data-seed="fuli-mecha">机甲号</button>
+     <button type="button" class="mini-seed" data-seed="fuli-walle">侦察机</button>
+     <button type="button" class="mini-seed" data-seed="fuli-neko">猫耳机</button>
+     <button type="button" class="mini-seed" data-seed="fuli-cyber" data-cyber="1">赛博特工</button>
+     <button type="button" class="mini-seed" data-seed="fuli-astro">宇航员</button>
+    </div>
    </div>
-   <button id="shuffle" class="shuffle" aria-keyshortcuts="r"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3c5 0 7 10 12 10h3M17 13l4 4-4 4M3 17h3c1.7 0 3-1.2 4.3-3M13.7 10C15 8.2 16.3 7 18 7h3M17 3l4 4-4 4"/></svg>再来一个<kbd>R</kbd></button>
-   <div class="download-row">
-    <button id="download-svg"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/></svg>下载 SVG</button>
-    <button id="download-png"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.5"/><path d="m4 18 5-5 4 3 3-6 4 6"/></svg>PNG <small>1024px</small></button>
-    <button id="download-gif" aria-label="下载 GIF"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>GIF <small id="gif-sub" hidden>动图</small></button>
+
+   <button id="shuffle" class="primary-btn" aria-keyshortcuts="r">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3c5 0 7 10 12 10h3M17 13l4 4-4 4M3 17h3c1.7 0 3-1.2 4.3-3M13.7 10C15 8.2 16.3 7 18 7h3M17 3l4 4-4 4"/></svg>
+    <span>随机换一位</span>
+    <kbd>R</kbd>
+   </button>
    </div>
-   <noscript><p class="hint">需要启用 JavaScript 才能在浏览器里生成头像。</p></noscript>
+
+   <div class="stage-block">
+   <div class="history-strip" aria-label="最近生成">
+    <div class="history-head"><span>最近浏览</span><span id="history-count" class="history-count"></span></div>
+    <div class="history-scroller">
+     <button type="button" id="history-prev" class="history-nav prev" aria-label="向左查看" hidden>‹</button>
+     <div id="history-row" class="history-row"></div>
+     <button type="button" id="history-next" class="history-nav next" aria-label="向右查看" hidden>›</button>
+    </div>
+   </div>
+
+   <p class="status-line" id="status" role="status" aria-live="polite">纯本地生成，同一 seed 永久一致。</p>
+   </div>
   </div>
-  <div class="controls">
-   <div class="control-heading"><span class="eyebrow">MAKE IT YOURS</span><h2>随机，也可以很对味。</h2></div>
-   <label for="seed">种子 <span>SEED</span></label>
-   <div class="seed-wrap">
-    <input id="seed" maxlength="160" value="hello-fuli" autocomplete="off" spellcheck="false" aria-describedby="seed-help">
-    <button id="apply-seed" aria-label="应用 seed"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v6a3 3 0 0 1-3 3H5m5-5-5 5 5 5"/></svg></button>
+
+  <section class="panel-card" id="appearance" aria-labelledby="appearance-title">
+   <div class="panel-head">
+    <h2 id="appearance-title">外观微调</h2>
+    <div class="c-dropdown" id="region-dropdown">
+     <button type="button" class="c-dd-trigger" id="region-trigger" aria-haspopup="listbox" aria-expanded="false">
+      <span class="c-dd-dot"></span>
+      <span id="region-label">自动识别地区…</span>
+      <svg class="c-dd-caret" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>
+     </button>
+     <div class="c-dd-menu" id="region-menu" role="listbox" aria-label="人群分布地区" hidden></div>
+    </div>
    </div>
-   <p class="hint" id="seed-help">同一颗种子，长出同一位伙伴：同样的脸，同样的名字。</p>
-   <div class="label-row">背景色 <span id="palette-name"></span></div>
-   <div id="palettes" class="palettes" role="group" aria-label="背景色"></div>
-   <div id="trait-controls" class="trait-controls"></div>
-   <div class="control-footer">
-    <label class="check"><input type="checkbox" id="transparent">透明背景</label>
-    <button id="reset" class="text-button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9a7 7 0 1 1-1 7M5 4v5h5"/></svg>重置调整</button>
+   <div class="mode-switches" role="group" aria-label="风格与动效总开关">
+    <button type="button" id="toggle-cyber" class="mode-switch cyber-switch" role="switch" aria-checked="false">
+     <span class="ms-icon" aria-hidden="true">
+      <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 1.8 3.8 9h4.1l-.9 5.2L12.4 7H8.3l.9-5.2Z"/></svg>
+     </span>
+     <span class="ms-text"><strong>赛博朋克</strong><small>霓虹义体 · 暗夜底色</small></span>
+     <span class="ms-track"><span class="ms-thumb"></span></span>
+    </button>
+    <button type="button" id="toggle-anim" class="mode-switch anim-switch" role="switch" aria-checked="true">
+     <span class="ms-icon" aria-hidden="true">
+      <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v2.2M8 11.8V14M2 8h2.2M11.8 8H14M8 4.5 9.1 6.9 11.5 8 9.1 9.1 8 11.5 6.9 9.1 4.5 8 6.9 6.9Z"/></svg>
+     </span>
+     <span class="ms-text"><strong>呼吸动效</strong><small>眨眼 · 悬浮 · 状态</small></span>
+     <span class="ms-track"><span class="ms-thumb"></span></span>
+    </button>
    </div>
-   <p class="status" id="status" role="status" aria-live="polite">在你的浏览器里生成，不需要上传任何信息。</p>
+   <div class="tabs" role="tablist" aria-label="部件分组">
+    <button class="tab is-active" role="tab" aria-selected="true" data-tab="style">机体发型</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="face">五官表情</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="outfit">穿搭配饰</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="cyber">赛博彩蛋</button>
+   </div>
+
+   <div id="panel-style" class="tab-body is-active" role="tabpanel"></div>
+   <div id="panel-face" class="tab-body" role="tabpanel" hidden></div>
+   <div id="panel-outfit" class="tab-body" role="tabpanel" hidden></div>
+   <div id="panel-cyber" class="tab-body" role="tabpanel" hidden></div>
+  </section>
+
+  <section class="export-card" id="export" aria-labelledby="export-title">
+   <div class="export-options">
+    <h2 id="export-title">导出头像</h2>
+    <div class="stage-toggles">
+     <div class="pill-checks">
+      <button type="button" id="transparent" class="pill-check" role="switch" aria-checked="false">透明背景</button>
+      <button type="button" id="rounded" class="pill-check is-on" role="switch" aria-checked="true">圆角卡片</button>
+     </div>
+     <button id="reset" class="ghost-btn">重置微调</button>
+    </div>
+   </div>
+   <div class="export-files">
+    <div class="size-strip" aria-label="头像缩略图">
+     <span class="size-label">缩略预览</span>
+     <div class="size-items">
+      <div class="size-item"><div id="mini-64" class="mini-box s64"></div><span>64px</span></div>
+      <div class="size-item"><div id="mini-40" class="mini-box s40"></div><span>40px</span></div>
+      <div class="size-item"><div id="mini-24" class="mini-box s24"></div><span>24px</span></div>
+     </div>
+    </div>
+
+    <div class="export-row">
+     <button id="copy-svg" class="secondary-btn">复制 SVG</button>
+     <button id="download-svg" class="secondary-btn">下载 SVG</button>
+     <button id="download-png" class="secondary-btn">PNG <small>1024px</small></button>
+    </div>
+   </div>
+  </section>
+ </section>
+
+ <!-- Gallery Wall with Custom Filter Dropdown + Quick Theme Chips -->
+ <section id="gallery-section" class="gallery-section" aria-labelledby="gallery-title">
+  <div class="section-head">
+   <div>
+    <h2 id="gallery-title">灵感伙伴墙</h2>
+    <p class="section-sub"><span id="combination-count">556,723,737,722,880</span> 种确定性组合 · <span id="gallery-region-note">按当前地区人群比例抽样</span></p>
+   </div>
+   <div class="gallery-toolbar">
+    <!-- Custom Popover Filter Dropdown -->
+    <div class="c-dropdown" id="filter-dropdown">
+     <button type="button" class="c-dd-trigger" id="filter-trigger" aria-haspopup="listbox" aria-expanded="false">
+      <span id="filter-label">🎲 全部混合抽样</span>
+      <svg class="c-dd-caret" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>
+     </button>
+     <div class="c-dd-menu" id="filter-menu" role="listbox" aria-label="伙伴墙主题筛选" hidden></div>
+    </div>
+
+    <button id="refresh-gallery" class="secondary-btn">
+     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8a8 8 0 0 0-14-2L3 9m0-6v6h6M4 16a8 8 0 0 0 14 2l3-3m0 6v-6h-6"/></svg>
+     <span>换一批</span>
+    </button>
+   </div>
+  </div>
+  <div id="gallery" class="gallery-grid"></div>
+ </section>
+
+ <!-- Live Product Mockup & Demographic Distribution Lab -->
+ <section id="showcase-section" class="showcase-grid" aria-label="实装场景与概率分布透视">
+  <div class="showcase-card">
+   <div class="sc-head">
+    <div>
+     <span class="int-badge">LIVE IN PRODUCT</span>
+     <h3>多 Agent 协作对话实装</h3>
+    </div>
+    <button type="button" id="refresh-chat" class="ghost-btn">换一组对话 ↻</button>
+   </div>
+   <p class="sc-desc">实时同步你当前的「赛博朋克」与「呼吸动效」开关，预览在真实对话流与桌面卡片中的辨识度。</p>
+   <div id="chat-preview" class="chat-list"></div>
+  </div>
+
+  <div class="showcase-card">
+   <div class="sc-head">
+    <div>
+     <span class="int-badge">PROBABILITY &amp; DEMOGRAPHICS</span>
+     <h3>梯度概率与地区人群透视</h3>
+    </div>
+    <span id="dist-region-tag" class="locale-tag">全球综合</span>
+   </div>
+   <p class="sc-desc">普通日常款占绝对多数，特殊发色、机器人机体与稀有彩蛋按金字塔梯度递减，兼顾真实感与惊喜感。</p>
+   <div id="dist-bars" class="dist-bars"></div>
   </div>
  </section>
 
- <section class="gallery-section" aria-labelledby="gallery-title">
-  <div class="gallery-heading">
-   <div><span class="eyebrow">MEET THE POSSIBILITIES</span><h2 id="gallery-title">下一个，会是谁？</h2></div>
-   <button id="refresh-gallery" class="text-button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8a8 8 0 0 0-14-2L3 9m0-6v6h6M4 16a8 8 0 0 0 14 2l3-3m0 6v-6h-6"/></svg>换一组伙伴</button>
+ <section id="integration" class="integration-card" aria-labelledby="int-title">
+  <div class="int-copy">
+   <span class="int-badge">TINY BY DESIGN</span>
+   <h2 id="int-title">一行代码，接入整套风格。</h2>
+   <p>将零依赖的 <code>avatar.js</code> 放入项目，传入稳定的 Agent ID 作为 seed，按需开启 <code>cyberpunk</code>、<code>animated</code> 或传入访问者国家码 <code>region</code>，即可在 Web、Node.js 或 Rust / GPUI 客户端渲染完全一致的矢量头像。</p>
+   <div class="int-links">
+    <a class="secondary-btn" href="avatar.js" download>↓ 下载 ESM (avatar.js)</a>
+    <a class="secondary-btn" href="fuli-avatar.browser.js" download>↓ 浏览器脚本</a>
+    <a class="ghost-btn" href="README.md" download>接入文档 ↗</a>
+   </div>
   </div>
-  <div id="gallery" class="gallery"></div>
-  <div class="gallery-note"><span>点击任意伙伴，继续捏一捏。</span><span><span id="combination-count">1,013,523,840</span> 种参数组合 · 每一种都有自己的样子</span></div>
- </section>
+  <div class="code-box">
+   <div class="code-top">
+    <div class="code-tabs" role="tablist" aria-label="代码示例切换">
+     <button type="button" class="code-tab is-active" data-code="basic">基础与地区</button>
+     <button type="button" class="code-tab" data-code="cyber">赛博与动效</button>
+     <button type="button" class="code-tab" data-code="rust">Rust / GPUI</button>
+    </div>
+    <button id="copy-code" class="code-copy">复制代码</button>
+   </div>
+<pre><code id="snippet">import { createAvatar, nameFor } from './avatar.js';
 
- <section id="met" class="met-section" aria-labelledby="met-title">
-  <div class="gallery-heading"><div><span class="eyebrow">INCIDENTS</span><h2 id="met-title">突发状况</h2><p class="met-sub">刷新时可能会撞见。</p></div></div>
-  <div id="met-grid" class="met-grid"></div>
- </section>
-
- <section id="integration" class="integration">
-  <div>
-   <span class="eyebrow">TINY BY DESIGN</span>
-   <h2>一个小模块。<br>整个团队的个性。</h2>
-   <p>为未来的 agent 留一个位置。用稳定的 ID 作为 seed，在浏览器或 Node.js 中生成同一张头像和同一个名字。可选的小动效默认关闭，关闭时输出与之前逐字节一致。</p>
-   <a href="README.md" download>阅读接入说明 ↗</a>
-  </div>
-  <div class="code-card">
-   <div><span>avatar.js</span><button id="eggs-switch" class="switch" role="switch" aria-checked="false">会动的小装饰<span class="switch-track" aria-hidden="true"></span></button></div>
-<pre><code><span class="code-muted">// 把 avatar.js 放进你的项目</span>
-import { createAvatar, nameFor } from './avatar.js';
-
+// 同一颗 seed 永远生成同一张面孔，传入国家码自动贴合当地人群比例
 const svg = createAvatar('agent-001', {
   size: 256,
-<span id="eggs-line" hidden>  eggs: true, <span class="code-muted">// 会动的小装饰：默认关闭</span>
-</span>});
-const name = nameFor('agent-001'); <span class="code-muted">// 'Rowan Reed'</span>
-</code></pre>
-   <a href="avatar.js" download>↓ 下载 ESM 模块</a>
-   <a href="fuli-avatar.browser.js" download>↓ 下载浏览器直引 JS</a>
-   <p class="hint">可自行托管或放入项目；尚未发布 npm / 公共 CDN。</p>
+  region: 'CN',      // 'CN' | 'US' | 'JP' | 'ES' | 'NG' | 'global'
+  cyberpunk: false,  // 一键切换赛博朋克义体与霓虹夜景
+  animated: true,    // 一键开启呼吸悬浮、自然眨眼与脉冲微动效
+});
+const name = nameFor('agent-001', { region: 'CN' });</code></pre>
   </div>
  </section>
 </main>
-<footer>
- <a class="wordmark" href="#" aria-label="fuli-avatar"><svg class="brand-mark" viewBox="0 0 750 204" aria-hidden="true" focusable="false"><g fill="#18181B"><path d="M 5 0 L 193 0 A 5 5 0 0 1 198 5 L 198 37 A 5 5 0 0 1 193 42 L 51.5 42 A 3.5 3.5 0 0 0 48 45.5 L 48 79.5 A 3.5 3.5 0 0 0 51.5 83 L 165 83 A 5 5 0 0 1 170 88 L 170 118 A 5 5 0 0 1 165 123 L 51.5 123 A 3.5 3.5 0 0 0 48 126.5 L 48 195 A 5 5 0 0 1 43 200 L 5 200 A 5 5 0 0 1 0 195 L 0 5 A 5 5 0 0 1 5 0 Z"/><path d="M 231 0 L 269 0 A 5 5 0 0 1 274 5 L 274 110 C 274 145.5, 297 160.0, 338 160.0 C 379 160.0, 402 145.5, 402 110 L 402 5 A 5 5 0 0 1 407 0 L 445 0 A 5 5 0 0 1 450 5 L 450 113 C 450 173.5, 404 203.5, 338 203.5 C 272 203.5, 226 173.5, 226 113 L 226 5 A 5 5 0 0 1 231 0 Z"/><path d="M 493 0 L 531 0 A 5 5 0 0 1 536 5 L 536 153.5 A 3.5 3.5 0 0 0 539.5 157 L 669 157 A 5 5 0 0 1 674 162 L 674 195 A 5 5 0 0 1 669 200 L 493 200 A 5 5 0 0 1 488 195 L 488 5 A 5 5 0 0 1 493 0 Z"/><path d="M 707 0 L 745 0 A 5 5 0 0 1 750 5 L 750 195 A 5 5 0 0 1 745 200 L 707 200 A 5 5 0 0 1 702 195 L 702 5 A 5 5 0 0 1 707 0 Z"/></g></svg><span class="wordmark-light">/avatar</span></a>
- <span style="display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;"><span>Little faces, made with a little joy.</span><a href="https://github.com/JevonsCode/fuli-avatar">GitHub</a><a href="https://xn--8ovp9s.xn--m8txu.com/" data-ydys-badge>有点.意思.com</a></span>
+
+<footer class="footer">
+ <div class="footer-inner">
+  <div class="footer-brand">
+   <svg class="brand-mark small" viewBox="0 0 750 204" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M 5 0 L 193 0 A 5 5 0 0 1 198 5 L 198 37 A 5 5 0 0 1 193 42 L 51.5 42 A 3.5 3.5 0 0 0 48 45.5 L 48 79.5 A 3.5 3.5 0 0 0 51.5 83 L 165 83 A 5 5 0 0 1 170 88 L 170 118 A 5 5 0 0 1 165 123 L 51.5 123 A 3.5 3.5 0 0 0 48 126.5 L 48 195 A 5 5 0 0 1 43 200 L 5 200 A 5 5 0 0 1 0 195 L 0 5 A 5 5 0 0 1 5 0 Z"/><path d="M 231 0 L 269 0 A 5 5 0 0 1 274 5 L 274 110 C 274 145.5, 297 160.0, 338 160.0 C 379 160.0, 402 145.5, 402 110 L 402 5 A 5 5 0 0 1 407 0 L 445 0 A 5 5 0 0 1 450 5 L 450 113 C 450 173.5, 404 203.5, 338 203.5 C 272 203.5, 226 173.5, 226 113 L 226 5 A 5 5 0 0 1 231 0 Z"/><path d="M 493 0 L 531 0 A 5 5 0 0 1 536 5 L 536 153.5 A 3.5 3.5 0 0 0 539.5 157 L 669 157 A 5 5 0 0 1 674 162 L 674 195 A 5 5 0 0 1 669 200 L 493 200 A 5 5 0 0 1 488 195 L 488 5 A 5 5 0 0 1 493 0 Z"/><path d="M 707 0 L 745 0 A 5 5 0 0 1 750 5 L 750 195 A 5 5 0 0 1 745 200 L 707 200 A 5 5 0 0 1 702 195 L 702 5 A 5 5 0 0 1 707 0 Z"/></g></svg>
+   <span class="brand-sub">/avatar</span>
+  </div>
+  <div class="footer-links">
+   <span>让每一次协作，都产生复利。</span>
+   <a href="https://github.com/JevonsCode/fuli-avatar" target="_blank" rel="noopener">GitHub</a>
+   <a href="https://xn--8ovp9s.xn--m8txu.com/" data-ydys-badge>有点.意思.com</a>
+  </div>
+ </div>
 </footer>
+
 <script src="https://xn--8ovp9s.xn--m8txu.com/ydys-badge.js?v=6" defer></script>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=20261202-coffee"></script>
 </body>
 </html>

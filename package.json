@@ -1,9 +1,9 @@
 {
   "name": "fuli-avatar",
-  "version": "0.5.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Dependency-free deterministic SVG avatars for agents",
+  "description": "Dependency-free deterministic editorial SVG avatars for agents",
   "exports": {
     ".": {
       "types": "./dist/avatar.d.ts",
