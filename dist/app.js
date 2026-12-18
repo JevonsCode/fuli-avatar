@@ -1,15 +1,27 @@
 import {
  createAvatar,getTraits,palettes,cyberPalettes,skins,eyeColors,hairColors,outfitColors,
  forms,cyberMods,eggs,activities,restStyle,regions,regionForCountry,partNames,nameDetails,nameFor,nameLocales,combinationCount,
-} from './avatar.js?v=20261202-coffee';
+} from './avatar.js?v=20261205a';
 
 const $=id=>document.getElementById(id);
+function randomSeed(){return 'fuli-'+crypto.getRandomValues(new Uint32Array(2)).join('-');}
+
+// Keep the hero ✳ spin continuous across reloads in this tab.
+const SPIN_KEY='fuli-avatar.spin';
+const heroSpinner=document.querySelector?.('.hero h1 i');
+globalThis.addEventListener?.('pagehide',()=>{
+ const effect=heroSpinner?.getAnimations?.()[0]?.effect;
+ const progress=Number(effect?.getComputedTiming().progress),length=Number(effect?.getTiming().duration);
+ if(!(progress>=0)||!(length>0))return;
+ try{sessionStorage.setItem(SPIN_KEY,String(Math.round(progress*length)));}catch{}
+});
+
 const localeLabel={es:'ES · 西语名',zh:'ZH · 中文名',en:'EN · 英文名'};
 const regionNames=Object.fromEntries(regions.map(r=>[r.id,r.name]));
 const CHECK_SVG='<svg class="c-dd-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-6.5"/></svg>';
 
 const params=new URLSearchParams(location.search);
-let seed=params.get('seed')?.slice(0,160)||'hello-fuli';
+let seed=params.get('seed')?.trim().slice(0,160)||randomSeed();
 let cyberpunk=params.get('cyber')==='1';
 let animated=params.get('anim')!=='0'; // Live motion enabled by default on Studio!
 const ACTIVITY_ICON={idle:'🙂',working:'💻',thinking:'💭',idea:'💡',celebrate:'🎉',help:'🆘',resting:'💤'};
@@ -243,7 +255,6 @@ async function detectIpRegion(){
 }
 
 $('seed').value=seed;
-function randomSeed(){return 'fuli-'+crypto.getRandomValues(new Uint32Array(2)).join('-');}
 function announce(text){$('status').textContent=text;}
 
 function paintLogo(){
@@ -581,7 +592,7 @@ $('transparent').onclick=()=>{isTransparent=!isTransparent;render(false);};
 $('rounded').onclick=()=>{isRounded=!isRounded;render(false);};
 
 function changeSeed(next,forceCyber=null){
- seed=(next||'').trim()||'hello-fuli';
+ seed=(next||'').trim()||randomSeed();
  overrides={};
  rest='';
  if(forceCyber!==null)cyberpunk=forceCyber;

@@ -50,7 +50,7 @@ test('Studio cards, action buttons and the gallery menu fit their viewports', {
     if (path === '/layout') return res.writeHead(200,{'Content-Type':'text/html'}).end(fixture);
     if (!Object.hasOwn(files,path)) return res.writeHead(404).end();
     const file = new URL('../dist/' + (path === '/' ? 'index.html' : path.slice(1)),import.meta.url);
-    res.writeHead(200,{'Content-Type':files[path], 'Content-Security-Policy':"connect-src 'self'; script-src 'self'"});
+    res.writeHead(200,{'Content-Type':files[path], 'Content-Security-Policy':"connect-src 'self'; script-src 'self' 'unsafe-inline'"});
     res.end(await readFile(file));
   });
   await new Promise(resolveListen => server.listen(0,'127.0.0.1',resolveListen));

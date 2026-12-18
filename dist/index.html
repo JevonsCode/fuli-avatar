@@ -7,7 +7,11 @@
 <meta name="description" content="每个 Agent，都有自己的专属面孔。纯本地、零依赖的 FULI 无描边扁平 Q 版矢量头像生成器，支持赛博朋克模式、机器人形态、微动效开关、IP 地区人群分布与稀有彩蛋。">
 <title>fuli-avatar · 给灵感一张脸</title>
 <link rel="icon" id="favicon" type="image/svg+xml" href="logo.svg">
-<link rel="stylesheet" href="style.css?v=20261202-coffee">
+<link rel="stylesheet" href="style.css?v=20261205a">
+<script>
+// Before the first paint, so the hero ✳ starts at the angle it had before a reload (app.js saves it).
+try{const ms=Number(sessionStorage.getItem('fuli-avatar.spin'));if(ms>0)document.documentElement.style.setProperty('--spin-delay','-'+ms+'ms');}catch{}
+</script>
 </head>
 <body>
 <a class="skip" href="#playground">跳到头像工坊</a>
@@ -39,7 +43,7 @@
 
 <main class="container">
  <section class="hero">
-  <h1>每个 Agent，<span class="hero-clause">都有自己的<span class="accent">专属面孔。</span></span></h1>
+  <h1>每个 Agent，<span class="hero-clause">都有自己的<span class="accent">专属面孔。</span></span><i aria-hidden="true"><svg viewBox="-50 -50 100 100" focusable="false"><g stroke-width="7" stroke-linecap="round"><line x1="-34" y1="0" x2="34" y2="0" stroke="#DCE2C9"/><line x1="-24" y1="-24" x2="24" y2="24" stroke="#EBD3C6"/><line x1="0" y1="-34" x2="0" y2="34" stroke="#F0E3BC"/><line x1="24" y1="-24" x2="-24" y2="24" stroke="#D2DEE6"/></g></svg></i></h1>
   <p class="hero-desc">用名字或 ID 生成头像，可导出 SVG 和 PNG。</p>
   <details class="hero-details">
   <summary>生成规则与规格</summary>
@@ -89,7 +93,7 @@
     <label class="sr-only" for="seed">Seed</label>
     <div class="seed-box">
      <span class="seed-prefix">SEED</span>
-     <input id="seed" maxlength="160" value="hello-fuli" autocomplete="off" spellcheck="false" placeholder="输入任意字符或 Agent ID…">
+     <input id="seed" maxlength="160" value="" autocomplete="off" spellcheck="false" placeholder="输入任意字符或 Agent ID…">
      <button id="apply-seed" class="icon-btn" title="应用 seed" aria-label="应用 seed">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
      </button>
@@ -299,6 +303,6 @@ const name = nameFor('agent-001', { region: 'CN' });</code></pre>
 </footer>
 
 <script src="https://xn--8ovp9s.xn--m8txu.com/ydys-badge.js?v=6" defer></script>
-<script type="module" src="app.js?v=20261202-coffee"></script>
+<script type="module" src="app.js?v=20261205a"></script>
 </body>
 </html>

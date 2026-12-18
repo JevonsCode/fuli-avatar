@@ -83,8 +83,11 @@ async function setup(search='',ipCountry='CN'){
  return {ids,tabs,miniSeeds,codeTabs,created,blobs,docListeners};
 }
 
-test('Studio builds all 16 trait groups across 4 tabs, 18-card gallery, live chat & custom dropdowns',async()=>{
+test('Studio builds all 16 trait groups across 4 tabs, 18-card gallery, live chat & fresh random entry seed',async()=>{
  const {ids,created}=await setup('','JP');
+ const second=await setup('','JP');
+ assert.match(ids.get('seed').value,/^fuli-\d+-\d+$/);
+ assert.notEqual(ids.get('seed').value,second.ids.get('seed').value);
  const groups=created.filter(e=>e.attrs.role==='group');
  assert.equal(groups.length,Object.keys(options).length);
  assert.equal(ids.get('gallery').children.length,18);
@@ -202,10 +205,12 @@ test('Cyberpunk switch, Motion switch, Robot presets and Custom Popover Dropdown
  assert.match(ids.get('snippet').textContent,/GPUI/);
 });
 
-test('HTML uses ZERO native <select> elements, avoids 小表情, and includes exact combination count',async()=>{
+test('HTML uses ZERO native <select> elements, preserves hero spinning coloured sticks, and includes exact combination count',async()=>{
  const html=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
  assert.ok(!/<select[\s>]/i.test(html),'zero native <select> elements');
  assert.ok(!html.includes('小表情'));
  assert.ok(html.includes('专属面孔。'));
+ assert.ok(html.includes('fuli-avatar.spin'));
+ for(const col of ['#DCE2C9','#EBD3C6','#F0E3BC','#D2DEE6'])assert.ok(html.includes(col),col);
  assert.ok(html.includes(`<span id="combination-count">${combinationCount.toLocaleString('en-US')}</span>`));
 });
